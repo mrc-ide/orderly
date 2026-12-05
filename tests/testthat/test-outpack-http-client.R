@@ -28,7 +28,7 @@ test_that("client can add headers", {
   expect_equal(args[[1]]$url, "http://example.com/path")
   headers <- args[[1]]$headers
   expect_equal(names(headers), "Authorization")
-  expect_equal(rlang::wref_value(headers$Authorization), "Bearer yogi")
+  expect_equal(httr2::req_get_headers(args[[1]], "reveal")$Authorization, "Bearer yogi")
 })
 
 
@@ -152,5 +152,5 @@ test_that("can add customization to the client", {
   expect_equal(args[[1]]$url, "http://example.com/path")
   headers <- args[[1]]$headers
   expect_equal(names(headers), "Authorization")
-  expect_equal(rlang::wref_value(headers$Authorization), "Bearer yogi")
+  expect_equal(httr2::req_get_headers(args[[1]], "reveal")$Authorization, "Bearer yogi")
 })
