@@ -449,6 +449,22 @@ test_that("Inform if query matches nothing", {
   expect_length(res2$messages, 1)
   expect_equal(res2$messages[[1]], res1$messages[[2]])
   expect_equal(res2$result, res1$result)
+
+  res3 <- evaluate_promise(
+    orderly_location_push("latest(parameter:a == 1)", "server", root = client))
+  expect_length(res3$messages, 2)
+  expect_match(res3$messages[[1]], "Query returned no packets to push")
+  expect_match(res3$messages[[2]], "Nothing to push, everything up to date")
+  expect_equal(res3$result, res1$result)
+
+  create_random_packet(client, parameters = list(a = 2))
+  suppressMessages(
+    orderly_location_push("latest(parameter:a == 2)", "server", root = client))
+  res4 <- evaluate_promise(
+    orderly_location_push("latest(parameter:a == 2)", "server", root = client))
+  expect_length(res4$messages, 1)
+  expect_match(res4$messages[[1]], "Nothing to push, everything up to date")
+  expect_equal(res4$result, res1$result)
 })
 
 
