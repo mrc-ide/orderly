@@ -631,8 +631,9 @@ orderly_location_push <- function(expr, location, name = NULL, dry_run = FALSE,
     }
   } else {
     ids <- orderly_search(expr, name = name, root = root)
-    if (length(ids) == 0) {
+    if (length(ids) == 0 || (length(ids) == 1 && is.na(ids))) {
       cli_alert_warning("Query returned no packets to push")
+      ids <- character()
     }
   }
 
